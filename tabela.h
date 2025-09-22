@@ -32,16 +32,53 @@ typedef struct {
     int julgadom1;
     int desm1;
     int susm1;
-} Tabela;
+} Processo;
 
     //Protótipo da função para ler os dados do arquivo CSV
-    Tabela *LerDados(char *NomeArquivo, int *num_registros);
+    Processo *LerDados(char *NomeArquivo, int *num_registros);
 
+    //Questão 2
+    //Protótipo de função para determinar o id do último órgão julgador a partir do id do processo
+    int id_ultimo_julgador (const Processo *F, int num_registros);
+    
+    //Questão 3
+    //Protótipo da função para determinar o id do processo mais antigo 
+    int idProcessoAntigo(const Processo *F, int num_registros);
+    
+    //Questão 4
+    //Protótipo da função para contar quantos processos possuem a flag de violência doméstica
+    int FlagViolenciaDomestica(const Processo *F, int num_registros);
+
+    //Questão 5
+    //Protótipo da função para contar quantos processos possuem a flag de feminicídio
+    int FlagFeminicidio(const Processo *F, int num_registros);
+    
+    //Questão 6
+    //Protótipo da função para contar quantos processos possuem a flag ambiental
+    int FlagAmbiental(const Processo *F, int num_registros);
+    
+    //Questão 7
+    //Protótipo da função para contar quantos processos possuem a flag de quilombolas
+    int FlagQuilombolas(const Processo *F, int num_registros);
+
+    //Questão 8
+    //Protótipo da função para contar quantos processos possuem a flag de indígenas
+    int FlagIndigenas(const Processo *F, int num_registros);
+    
+    //Questão 9
+    //Protótipo da função para contar quantos processos possuem a flag de infância
+    int FlagInfancia(const Processo *F, int num_registros);
+
+    //Questão 10
     //Protótipo da função para calcular a diferença entre duas datas
     int DifData(char *Data1, char *Data2);
-
-    // Protótipo da função para contar flags
-    int ContaFlags(const Tabela *F, int num_registros, int flag);
     
+    //Questão 11
+    //Protótipo da função de cálculo do índice de metas de processos julgados Meta1
+    float calculoMeta1(const Processo *F, int num_registros);
+
+    //Questão 12
+    //Protótipo da função para gerar um vetor com todos os processos julgados no mérito da Meta 1 (julgadom1)
+    Processo *processos_julgados_m1 (const Processo *F, int num_registros);
 
 #endif
