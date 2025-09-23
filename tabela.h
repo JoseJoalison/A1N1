@@ -39,11 +39,11 @@ typedef struct {
 
     //Questão 2
     //Protótipo de função para determinar o id do último órgão julgador a partir do id do processo
-    int id_ultimo_julgador (const Processo *F, int num_registros);
+    int ID_UltimoJulgador (const Processo *F, int num_registros);
     
     //Questão 3
     //Protótipo da função para determinar o id do processo mais antigo 
-    int idProcessoAntigo(const Processo *F, int num_registros);
+    int ID_ProcessoAntigo(const Processo *F, int num_registros);
     
     //Questão 4
     //Protótipo da função para contar quantos processos possuem a flag de violência doméstica
@@ -75,10 +75,10 @@ typedef struct {
     
     //Questão 11
     //Protótipo da função de cálculo do índice de metas de processos julgados Meta1
-    float calculoMeta1(const Processo *F, int num_registros);
+    float CalculoMeta1(const Processo *F, int num_registros);
 
     //Questão 12
     //Protótipo da função para gerar um vetor com todos os processos julgados no mérito da Meta 1 (julgadom1)
-    Processo *processos_julgados_m1 (const Processo *F, int num_registros);
+    Processo *ProcessosJulgadosM1 (const Processo *F, int num_registros);
 
 #endif

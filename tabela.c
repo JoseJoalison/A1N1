@@ -20,7 +20,7 @@ Processo *LerDados(char *NomeArquivo, int *num_registros) {
     }
     
     //mensagem de abertura de arquivo bem sucedida
-    printf("O arquivo foi aberto com SUCESSO!\n");
+    printf("O arquivo: \"%s\". Foi aberto com SUCESSO!\n\n", NomeArquivo);
 
     //inicialização de variaveis
     char linha[1000];
@@ -43,7 +43,7 @@ Processo *LerDados(char *NomeArquivo, int *num_registros) {
 
         //Verificação de segurança para garantir realocação dinâmica de memória
             if (!P) {
-                printf("Erro ao realocar memoria.\n");
+                printf("Erro ao realocar memória.\n");
                 fclose(fp);
                 exit(ERRO);
             }
@@ -157,14 +157,14 @@ Processo *LerDados(char *NomeArquivo, int *num_registros) {
 //----------------------------------------------------------------------------------------------------------------------
 // Questão 2)
     //função para determinar o id do último órgão julgador a partir do id do processo
-    int id_ultimo_julgador (const Processo *F, int num_registros){
+    int ID_UltimoJulgador (const Processo *F, int num_registros){
 
         long long id_processo_informado;
         int ultimo_julgador;
         int encontrado = 0;
 
         //recebendo numero de id do processo do usuario
-        printf("Informe o id do processo: ");
+        printf("Questão 2:\n Informe o id do processo: ");
         scanf(" %lld", &id_processo_informado);
 
         //verificação se o processo informado consta na base de dados
@@ -178,12 +178,12 @@ Processo *LerDados(char *NomeArquivo, int *num_registros) {
         }
 
         if (encontrado == 1){
-            printf("\nProcesso presente no sistema\n\n");
-            printf("ID do processo: %lld\t ID último órgão julgador: %d\n\n", id_processo_informado, ultimo_julgador);
+            printf("\nProcesso presente no sistema!\n\n");
+            printf("ID do processo: %lld |\tID último órgão julgador: %d\n\n", id_processo_informado, ultimo_julgador);
             return ultimo_julgador;
 
             } else {
-            printf("\nProcesso NÃO consta na base de dados\n\n");
+            printf("\nProcesso NÃO consta na base de dados!\n\n");
             return ERRO;
         }
     }
@@ -191,7 +191,7 @@ Processo *LerDados(char *NomeArquivo, int *num_registros) {
 //Questão 3)
     //Determinar o id_processo do processo com dt_recebimento mais antigo;
 
-int idProcessoAntigo(const Processo *F, int num_registros){
+int ID_ProcessoAntigo(const Processo *F, int num_registros){
 
     long long id_processo_mais_antigo = 0;
     char data_mais_antiga[11] = "9999-12-31"; // Inicializa com uma data muito futura
@@ -209,9 +209,9 @@ int idProcessoAntigo(const Processo *F, int num_registros){
         }
     }
     if (id_processo_mais_antigo != 0) {
-        printf("ID do processo mais antigo: %lld\n\n", id_processo_mais_antigo);
+        printf("Questão 3:\n ID do processo mais antigo: %lld\n\n", id_processo_mais_antigo);
     } else {
-        printf("Nenhum processo com data de recebimento válida encontrado.\n\n");
+        printf("Questão 3:\n Nenhum processo com data de recebimento válida encontrado.\n\n");
     }
     return id_processo_mais_antigo;
 }
@@ -321,7 +321,7 @@ int FlagInfancia(const Processo *F, int num_registros){
 //----------------------------------------------------------------------------------------------------------------------
 //Questão 11 
     //Determinar o percentual de cumprimento da meta1
-    float calculoMeta1(const Processo *F, int num_registros){
+    float CalculoMeta1(const Processo *F, int num_registros){
         
         int cont_julgadom1 = 0;
         int cont_cnm1 = 0;
@@ -338,27 +338,28 @@ int FlagInfancia(const Processo *F, int num_registros){
            if (F[i].susm1 != 0) cont_susm1++;
         }
 
-        printf("%d cont_julgadom1\n", cont_julgadom1);
-        printf("%d cont_cnm1\n", cont_cnm1);
-        printf("%d cont_desm1\n", cont_desm1);
-        printf("%d cont_susm1\n\n", cont_susm1);
+        printf("%d processos julgados (mérito).\n", cont_julgadom1);
+        printf("%d Casos novos de conhecimento.\n", cont_cnm1);
+        printf("%d processos desmembrados.\n", cont_desm1);
+        printf("%d processos suspensos (paralisados).\n\n", cont_susm1);
+        printf("\t------x------\n\n");
 
     //verificação de divisão por 0
         denominador = cont_cnm1 + cont_desm1 - cont_susm1;
         if (denominador == 0) {
-            printf("Erro: divisão por zero na fórmula da meta1\n\n");
+            printf("Erro: divisão por zero na fórmula da meta1!!\n\n");
             return ERRO;
         }
 
         valor_meta1 = ((float)cont_julgadom1 / denominador) * 100.0;
-        printf("Valor meta1 = %.2f%%\n\n", valor_meta1);
+        printf("Valor meta1 = %.4f%%\n\n", valor_meta1);
 
         return valor_meta1;
     }
 
     //----------------------------------------------------------------------------------------------------------
     //Questão 12 - gerar um arquivo CSV com todos os processos julgados (mérito) na Meta 1.
-    Processo *processos_julgados_m1 (const Processo *F, int num_registros){
+    Processo *ProcessosJulgadosM1 (const Processo *F, int num_registros){
         int cont_julgados = 0;
 
     //laço para contagem de processos julgados
@@ -370,7 +371,7 @@ int FlagInfancia(const Processo *F, int num_registros){
 
     //verificação se houve algum processo julgado
     if (cont_julgados == 0){
-        printf("Não houve nenhum processo julgado\n\n");
+        printf("Questão 12:\n Não houve nenhum processo julgado.\n\n");
         exit(ERRO);
     }
 
@@ -387,7 +388,7 @@ int FlagInfancia(const Processo *F, int num_registros){
     }
 
     //impressão de quantidade de processos julgados
-    printf("Quantidade de processos julgados no merito m1 = %d\n\n", cont_julgados);
+    printf("Questão 12:\n Quantidade de processos julgados no merito m1 = %d\n\n", cont_julgados);
 
     //gerando arquivo csv com todos processos julgados
     FILE *arquivo_julgados_m1 = fopen("Arquivo_julgados_m1.csv", "w");
@@ -412,6 +413,7 @@ int FlagInfancia(const Processo *F, int num_registros){
     
     }
 
+    printf("Arquivo 'Arquivo_julgados_m1.csv' gerado com sucesso!\n\n");
     //fechamento de arquivo
     fclose(arquivo_julgados_m1);
     return julgados_m1;
